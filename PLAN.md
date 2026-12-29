@@ -1,6 +1,6 @@
-# 🎬 Plan del editor
+# 🎬 Plan de Claqueta
 
-> **Estado:** propuesta, pendiente de la aprobación de Deimer. No hay código escrito.
+> **Estado:** aprobado por Deimer el 29-12-2026. En la etapa 0, sin código todavía.
 > **Datos revisados el 29-12-2026** en repositorios, licencias y páginas oficiales. Lo que no pude comprobar está marcado con ⚠️.
 
 ## 1. La idea en una frase
@@ -222,15 +222,15 @@ flowchart LR
 > [!WARNING]
 > FilmCraft se cerraba al abrir en gráficas Intel UHD con un controlador casi igual al tuyo. El [aviso](https://github.com/storytold/filmcraft/issues/512) consta como resuelto, pero hay que probarlo en tu equipo.
 
-## 9. Decisiones de Deimer
+## 9. Decisiones
 
-| # | Decisión | Recomendación |
+| # | Decisión | Resultado |
 |---|---|---|
-| 1 | ¿Tauri (Rust + TypeScript) o 100 % Rust? | Tauri |
-| 2 | Nombre provisional | **Claqueta**. Otros: Retoque, Fotograma |
-| 3 | ¿Repositorio público o privado? | Público: compilación gratis y sirve de portafolio |
-| 4 | Licencia | MIT o Apache-2.0, a elección de quien lo use |
-| 5 | ¿Permiso para las descargas de la etapa 0? | Sí, de una en una |
+| 1 | Interfaz | ✅ Tauri: Rust con pantallas en TypeScript |
+| 2 | Nombre provisional | ✅ **Claqueta** |
+| 3 | Licencia | ✅ MIT o Apache-2.0, a elección de quien lo use |
+| 4 | Repositorio en GitHub | ⏳ Público, como recomendación. Falta el permiso para crearlo |
+| 5 | Descargas de la etapa 0 | ⏳ Falta el permiso, de una en una |
 
 **Nombres:** al 29-12-2026 los tres están libres como paquete de Rust. Existen repositorios pequeños llamados igual; ⚠️ no revisé marcas registradas.
 
