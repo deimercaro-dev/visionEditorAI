@@ -1,4 +1,4 @@
-# 🎬 Claqueta
+# 🎬 visionEditorAI
 
 Editor de video abierto, con núcleo en Rust, donde señalas un cuadro, dices qué cambiar y un agente lo corrige.
 

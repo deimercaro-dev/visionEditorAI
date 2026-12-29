@@ -1,4 +1,4 @@
-# 🎬 Plan de Claqueta
+# 🎬 Plan de visionEditorAI
 
 > **Estado:** aprobado por Deimer el 29-12-2026. En la etapa 0, sin código todavía.
 > **Datos revisados el 29-12-2026** en repositorios, licencias y páginas oficiales. Lo que no pude comprobar está marcado con ⚠️.
@@ -227,12 +227,12 @@ flowchart LR
 | # | Decisión | Resultado |
 |---|---|---|
 | 1 | Interfaz | ✅ Tauri: Rust con pantallas en TypeScript |
-| 2 | Nombre provisional | ✅ **Claqueta** |
+| 2 | Nombre | ✅ **visionEditorAI** |
 | 3 | Licencia | ✅ MIT o Apache-2.0, a elección de quien lo use |
-| 4 | Repositorio en GitHub | ⏳ Público, como recomendación. Falta el permiso para crearlo |
-| 5 | Descargas de la etapa 0 | ⏳ Falta el permiso, de una en una |
+| 4 | Repositorio en GitHub | ✅ Público, con `develop` por defecto |
+| 5 | Descargas de la etapa 0 | ✅ FilmCraft. Las siguientes, de una en una y con permiso |
 
-**Nombres:** al 29-12-2026 los tres están libres como paquete de Rust. Existen repositorios pequeños llamados igual; ⚠️ no revisé marcas registradas.
+**Nombre:** al 29-12-2026 no había otro repositorio llamado visionEditorAI en GitHub y el paquete de Rust `vision-editor-ai` estaba libre. ⚠️ No revisé marcas registradas.
 
 **Descarga para empezar la etapa 0:** FilmCraft 0.21.1 portátil para Windows, 123 MB, desde [su página de GitHub](https://github.com/storytold/filmcraft/releases/tag/v0.21.1). Rust, las herramientas de compilación de Microsoft y Antigravity vendrían después; de cada una diré origen y tamaño antes de pedir permiso.
 
