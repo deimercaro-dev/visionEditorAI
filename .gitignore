@@ -8,3 +8,9 @@ dist/
 
 # Programas de terceros descargados para probar
 /pruebas/
+
+# Programa ya compilado, descargado de GitHub
+/programa/
+
+# Ajustes de cada equipo
+/.claude/
