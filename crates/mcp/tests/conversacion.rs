@@ -117,10 +117,8 @@ fn un_agente_atiende_una_nota_de_principio_a_fin() {
     let repetida = json!({ "ruta": video, "resumen": "x" });
     assert!(agente.usar("agregar_version", repetida).1, "el original no es una versión nueva");
 
-    let version = agente.json(
-        "agregar_version",
-        json!({ "ruta": corregido, "resumen": "Freno antes" }),
-    );
+    let version =
+        agente.json("agregar_version", json!({ "ruta": corregido, "resumen": "Freno antes" }));
     assert_eq!(version["numero"], 2);
     agente.json("resolver_nota", json!({ "id": 1, "resumen": "Listo", "version": 2 }));
     assert_eq!(agente.json("listar_notas", json!({})), json!([]));

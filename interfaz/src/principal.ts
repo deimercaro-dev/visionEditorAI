@@ -11,7 +11,8 @@ const marcas = buscar('marcas');
 const pista = buscar('pista');
 const pistaNotas = buscar('pista-notas');
 const aguja = buscar('pista-aguja');
-const tiempo = buscar('tiempo');
+const tiempoAhora = buscar('tiempo-ahora');
+const tiempoResto = buscar('tiempo-resto');
 const reproducir = buscar('reproducir');
 const comparar = buscar<HTMLButtonElement>('comparar');
 
@@ -143,12 +144,15 @@ const seVe = (n: Nota, cuadro: number, segundo: number): boolean =>
 /** Lo que cambia con cada cuadro: tiene que ser ligero. */
 function pintarMomento(): void {
   const { cuadro, segundo, duracion } = reproductor;
-  aguja.style.left = `${duracion ? limitar(segundo / duracion, 0, 1) * 100 : 0}%`;
-  tiempo.replaceChildren(crear('b', { textContent: hora(segundo) }), ` de ${hora(duracion)} · cuadro ${cuadro}`);
+  aguja.style.transform = `translateX(${duracion ? limitar(segundo / duracion, 0, 1) * 100 : 0}%)`;
+  tiempoAhora.textContent = hora(segundo);
+  tiempoResto.textContent = ` de ${hora(duracion)} · cuadro ${cuadro}`;
   reproducir.textContent = reproductor.parado ? 'Reproducir' : 'Parar';
-  pista.setAttribute('aria-valuemax', String(reproductor.ultimoCuadro));
-  pista.setAttribute('aria-valuenow', String(cuadro));
-  pista.setAttribute('aria-valuetext', hora(segundo));
+  if (reproductor.parado) {
+    pista.setAttribute('aria-valuemax', String(reproductor.ultimoCuadro));
+    pista.setAttribute('aria-valuenow', String(cuadro));
+    pista.setAttribute('aria-valuetext', hora(segundo));
+  }
   const zonas = (proyecto?.notas ?? []).filter((n) => n.zona && (pendiente(n) || n.id === elegida) && seVe(n, cuadro, segundo));
   const clave = zonas.map((n) => n.id).join();
   if (clave === zonasPintadas) return;
@@ -204,13 +208,15 @@ alPulsar('desde', () => marcado.empezarTramo());
 alPulsar('hasta', () => marcado.terminarTramo());
 alPulsar('comparar', () => void alternarComparar());
 alPulsar('conectar', () => void intentar(async () => {
-  buscar('orden-agente').textContent = `claude mcp add --scope user visioneditorai -- "${await servicio.rutaServidor()}" --autor Claude`;
+  const ruta = await servicio.rutaServidor();
+  buscar('mensaje-agente').textContent = `Añade a mi configuración de usuario un servidor MCP llamado visioneditorai, de tipo stdio, con el programa "${ruta}" y los argumentos --autor Claude.`;
+  buscar('orden-agente').textContent = `claude mcp add --scope user visioneditorai -- "${ruta}" --autor Claude`;
   buscar<HTMLDialogElement>('dialogo-agente').showModal();
 }));
-alPulsar('copiar-orden', () => void intentar(async () => {
-  await navigator.clipboard.writeText(buscar('orden-agente').textContent ?? '');
+alPulsar('copiar-mensaje', () => void intentar(async () => {
+  await navigator.clipboard.writeText(buscar('mensaje-agente').textContent ?? '');
   buscar<HTMLDialogElement>('dialogo-agente').close();
-  avisar('Orden copiada.');
+  avisar('Mensaje copiado.');
 }));
 buscar<HTMLSelectElement>('velocidad').addEventListener('change', (e) =>
   reproductor.velocidad(Number((e.target as HTMLSelectElement).value)));

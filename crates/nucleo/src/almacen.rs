@@ -86,10 +86,7 @@ impl Almacen {
 
     /// Lee, cambia y guarda sin que otro programa pueda colarse en medio.
     /// Si el cambio falla, no se guarda nada.
-    pub fn modificar<T>(
-        &self,
-        cambio: impl FnOnce(&mut Proyecto) -> Resultado<T>,
-    ) -> Resultado<T> {
+    pub fn modificar<T>(&self, cambio: impl FnOnce(&mut Proyecto) -> Resultado<T>) -> Resultado<T> {
         let candado = File::create(self.carpeta.join("candado"))
             .map_err(Error::disco("bloquear el proyecto"))?;
         // Se suelta solo al cerrar el archivo, también si el programa se cae.

@@ -5,6 +5,8 @@ import { buscar, limitar } from './util.js';
 /** Solo para formatos que no dicen cuántos cuadros por segundo tienen. */
 const FPS_SUPUESTO = 30;
 const LADO_MAXIMO_IMAGEN = 1280;
+/** Mientras se reproduce, los mandos se refrescan unas 15 veces por segundo y dejan sitio al video. */
+const REFRESCO_MS = 66;
 
 const escenario = buscar('escenario');
 const video = buscar<HTMLVideoElement>('video');
@@ -141,8 +143,12 @@ video.addEventListener('pause', () => {
   videoAntes.pause();
   videoAntes.currentTime = video.currentTime;
 });
-const alPintar = (): void => {
-  if (!video.paused) alCambiar();
+let refrescado = 0;
+const alPintar = (ahora: number): void => {
+  if (!video.paused && ahora - refrescado >= REFRESCO_MS) {
+    refrescado = ahora;
+    alCambiar();
+  }
   video.requestVideoFrameCallback(alPintar);
 };
 video.requestVideoFrameCallback(alPintar);

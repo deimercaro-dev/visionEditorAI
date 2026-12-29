@@ -39,7 +39,7 @@ pub fn medir(ruta: &Path) -> Option<Medidas> {
             }
             let mut datos = vec![0; usize::try_from(n).ok()?];
             archivo.read_exact(&mut datos).ok()?;
-            return cajas(&datos).filter(|(t, _)| t == b"trak").find_map(|(_, d)| pista(d));
+            return cajas(&datos).filter(|(t, _)| *t == b"trak").find_map(|(_, d)| pista(d));
         }
         pos = pos.checked_add(largo)?;
     }
@@ -119,12 +119,8 @@ mod tests {
         ]
         .concat();
         let trak = [hacer(b"tkhd", &tkhd), hacer(b"mdia", &mdia)].concat();
-        [
-            hacer(b"ftyp", b"isom"),
-            hacer(b"mdat", &[7; 100]),
-            hacer(b"moov", &hacer(b"trak", &trak)),
-        ]
-        .concat()
+        [hacer(b"ftyp", b"isom"), hacer(b"mdat", &[7; 100]), hacer(b"moov", &hacer(b"trak", &trak))]
+            .concat()
     }
 
     fn medir_datos(nombre: &str, datos: &[u8]) -> Option<Medidas> {

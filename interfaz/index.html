@@ -53,7 +53,7 @@
             <button id="anterior" class="icono" title="Cuadro anterior (←)" aria-label="Cuadro anterior">‹</button>
             <button id="reproducir" class="icono ancho" title="Reproducir o parar (Espacio)">Reproducir</button>
             <button id="siguiente" class="icono" title="Cuadro siguiente (→)" aria-label="Cuadro siguiente">›</button>
-            <output id="tiempo" class="tiempo"></output>
+            <output class="tiempo" aria-live="off"><b id="tiempo-ahora"></b><span id="tiempo-resto"></span></output>
             <select id="velocidad" aria-label="Velocidad" title="Velocidad">
               <option value="0.25">0,25×</option>
               <option value="0.5">0,5×</option>
@@ -82,13 +82,17 @@
 
     <dialog id="dialogo-agente">
       <h2>Conectar a Claude</h2>
-      <p>Copia esta orden y ejecútala una sola vez en una terminal:</p>
-      <pre id="orden-agente"></pre>
-      <p>Después, pídele: «Atiende mis notas de visionEditorAI».</p>
+      <p>Pega este mensaje en Claude Code. Solo hace falta una vez:</p>
+      <pre id="mensaje-agente"></pre>
+      <p>Después, en una sesión nueva, pídele: «Atiende mis notas de visionEditorAI».</p>
+      <details>
+        <summary>Prefiero usar la terminal</summary>
+        <pre id="orden-agente"></pre>
+      </details>
       <p class="tenue">Usa la sesión que ya tienes iniciada en Claude Code. visionEditorAI no ve tu cuenta.</p>
       <form method="dialog" class="fila">
         <button class="suave">Cerrar</button>
-        <button type="button" id="copiar-orden" class="principal">Copiar orden</button>
+        <button type="button" id="copiar-mensaje" class="principal">Copiar mensaje</button>
       </form>
     </dialog>
     <div id="avisos" class="avisos" role="status" aria-live="polite"></div>

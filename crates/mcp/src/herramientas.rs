@@ -110,7 +110,8 @@ impl Servidor {
         match leida {
             Ok((nota, imagen)) => {
                 let mut partes = vec![texto_json(&nota)];
-                partes.extend(imagen.map(|i| ContentBlock::image(STANDARD.encode(i), "image/jpeg")));
+                partes
+                    .extend(imagen.map(|i| ContentBlock::image(STANDARD.encode(i), "image/jpeg")));
                 CallToolResult::success(partes)
             }
             Err(e) => fallo(&e),

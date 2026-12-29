@@ -61,17 +61,19 @@ main { flex: 1; display: flex; min-height: 0; }
 .redactor .fila { justify-content: flex-end; }
 textarea { width: 100%; resize: none; padding: 8px; background: var(--fondo); border-color: var(--linea); user-select: text; }
 
-.mandos { display: grid; gap: 10px; padding: 10px 14px 13px; border-top: 1px solid var(--linea); }
+.mandos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px 14px 13px; border-top: 1px solid var(--linea); }
+.mandos .fila { flex-wrap: wrap; }
 .pista { position: relative; height: 30px; border-radius: 7px; background: var(--capa); cursor: pointer; touch-action: none; }
 .pista-tramo { position: absolute; inset-block: 0; background: #ffc53d2e; border-inline: 2px solid var(--nota); pointer-events: none; }
-.pista-aguja { position: absolute; inset-block: -3px; width: 2px; margin-left: -1px; background: var(--texto); pointer-events: none; }
+/* Ocupa todo el ancho y se mueve con transform: así no se recalcula la página en cada cuadro. */
+.pista-aguja { position: absolute; inset: -3px 0; border-left: 2px solid var(--texto); pointer-events: none; will-change: transform; }
 .marca { position: absolute; top: 9px; min-width: 12px; height: 12px; margin-left: -6px; padding: 0; border-radius: 6px; background: var(--nota); }
 .marca[data-estado="en_curso"], .punto[data-estado="en_curso"] { background: var(--curso); }
 .marca[data-estado="resuelta"], .punto[data-estado="resuelta"] { background: var(--lista); }
 .marca[data-estado="descartada"], .punto[data-estado="descartada"] { background: var(--tenue); }
 .icono { border-color: var(--linea); min-width: 34px; }
 .icono.ancho { min-width: 96px; }
-.tiempo { min-width: 188px; font-variant-numeric: tabular-nums; color: var(--tenue); }
+.tiempo { min-width: 188px; contain: content; font-variant-numeric: tabular-nums; color: var(--tenue); }
 .tiempo b { color: var(--texto); font-weight: 600; }
 
 .panel { width: 330px; flex: none; display: flex; flex-direction: column; border-left: 1px solid var(--linea); }
@@ -93,8 +95,9 @@ textarea { width: 100%; resize: none; padding: 8px; background: var(--fondo); bo
 dialog { max-width: 560px; padding: 20px; color: inherit; background: var(--capa); border: 1px solid var(--linea); border-radius: 14px; }
 dialog::backdrop { background: #0009; }
 dialog h2 { font-size: 17px; }
-dialog p, dialog pre { margin-top: 10px; }
+dialog p, dialog pre, dialog details { margin-top: 10px; }
 dialog pre { padding: 11px; background: var(--fondo); border-radius: 8px; font: 13px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+summary { color: var(--tenue); cursor: pointer; }
 dialog .fila { justify-content: flex-end; margin-top: 16px; }
 .avisos { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; }
 .aviso { display: flex; align-items: center; gap: 12px; padding: 9px 14px; background: var(--texto); color: var(--fondo); border-radius: 10px; box-shadow: 0 8px 26px #0008; }

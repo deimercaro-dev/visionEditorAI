@@ -17,7 +17,5 @@ pub use mp4::medir;
 
 /// Segundos desde 1970. Las fechas se guardan así y la interfaz les da formato.
 pub(crate) fn ahora() -> u64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0, |d| d.as_secs())
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }
