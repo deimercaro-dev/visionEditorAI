@@ -40,6 +40,8 @@ Formato: `emoji tipo(parte): qué cambia`, en español y en presente.
 | ✨ | `feat` | Función nueva |
 | 🐛 | `fix` | Corrección |
 | 📝 | `docs` | Documentación |
+| 📄 | `docs` | Licencias |
+| 🔀 | `merge` | Unir una rama a `develop` |
 | ♻️ | `refactor` | Reordenar código sin cambiar lo que hace |
 | ⚡ | `perf` | Más rápido o menos memoria |
 | ✅ | `test` | Pruebas |
