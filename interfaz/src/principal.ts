@@ -29,6 +29,8 @@ const versionDe = (numero: number) => proyecto?.versiones.find((v) => v.numero =
 async function recibir(vista: Vista | null): Promise<void> {
   if (!vista) return;
   const otro = vista.carpeta !== carpeta;
+  // Una lectura que salió antes puede llegar después de un cambio más reciente.
+  if (!otro && proyecto && vista.proyecto.revision < proyecto.revision) return;
   const conocidas = otro ? 0 : (proyecto?.versiones.length ?? 0);
   carpeta = vista.carpeta;
   proyecto = vista.proyecto;
