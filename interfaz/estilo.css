@@ -73,10 +73,10 @@ textarea { width: 100%; resize: none; padding: 8px; background: var(--fondo); bo
 .marca[data-estado="descartada"], .punto[data-estado="descartada"] { background: var(--tenue); }
 .icono { border-color: var(--linea); min-width: 34px; }
 .icono.ancho { min-width: 96px; }
-.tiempo { min-width: 188px; contain: content; font-variant-numeric: tabular-nums; color: var(--tenue); }
+.tiempo { min-width: 182px; contain: content; font-variant-numeric: tabular-nums; color: var(--tenue); }
 .tiempo b { color: var(--texto); font-weight: 600; }
 
-.panel { width: 330px; flex: none; display: flex; flex-direction: column; border-left: 1px solid var(--linea); }
+.panel { width: 300px; flex: none; display: flex; flex-direction: column; border-left: 1px solid var(--linea); }
 .panel-cabeza { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; }
 .notas { flex: 1; overflow-y: auto; list-style: none; padding: 0 10px 14px; }
 .notas .nada { padding: 26px 14px; text-align: center; color: var(--tenue); }
