@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>visionEditorAI</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="principal.js"></script>
+  </head>
+  <body>
+    <header class="barra">
+      <h1 id="nombre">visionEditorAI</h1>
+      <div id="versiones" class="versiones" role="group" aria-label="Versiones del video"></div>
+      <button id="agregar-version" class="suave" hidden>Añadir versión</button>
+      <span class="hueco"></span>
+      <button id="conectar" class="suave">Conectar agente</button>
+      <button id="abrir" class="suave">Abrir video</button>
+    </header>
+
+    <main>
+      <section class="visor">
+        <div id="escenario" class="escenario">
+          <div id="vacio" class="vacio">
+            <h2>Abre el video que quieres revisar</h2>
+            <p>Luego arrastra sobre la imagen para señalar lo que no te gusta.</p>
+            <button id="abrir-centro" class="principal">Abrir video</button>
+          </div>
+          <figure id="cuadro-antes" class="cuadro" hidden>
+            <video id="video-antes" crossorigin="anonymous" preload="auto" playsinline></video>
+            <figcaption id="rotulo-antes"></figcaption>
+          </figure>
+          <figure id="cuadro" class="cuadro" hidden>
+            <video id="video" crossorigin="anonymous" preload="auto" playsinline></video>
+            <div id="marcas" class="marcas"></div>
+            <figcaption id="rotulo" hidden></figcaption>
+          </figure>
+          <form id="redactor" class="redactor" hidden>
+            <label id="redactor-donde" for="redactor-texto"></label>
+            <textarea id="redactor-texto" rows="3" maxlength="4000" placeholder="¿Qué cambiarías aquí?"></textarea>
+            <div class="fila">
+              <button type="button" id="redactor-cancelar" class="suave">Cancelar</button>
+              <button type="submit" class="principal">Guardar nota</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="mandos" class="mandos" hidden>
+          <div id="pista" class="pista" role="slider" tabindex="0" aria-label="Momento del video" aria-valuemin="0">
+            <div id="pista-tramo" class="pista-tramo" hidden></div>
+            <div id="pista-notas"></div>
+            <div id="pista-aguja" class="pista-aguja"></div>
+          </div>
+          <div class="fila">
+            <button id="anterior" class="icono" title="Cuadro anterior (←)" aria-label="Cuadro anterior">‹</button>
+            <button id="reproducir" class="icono ancho" title="Reproducir o parar (Espacio)">Reproducir</button>
+            <button id="siguiente" class="icono" title="Cuadro siguiente (→)" aria-label="Cuadro siguiente">›</button>
+            <output id="tiempo" class="tiempo"></output>
+            <select id="velocidad" aria-label="Velocidad" title="Velocidad">
+              <option value="0.25">0,25×</option>
+              <option value="0.5">0,5×</option>
+              <option value="1" selected>1×</option>
+            </select>
+            <span class="hueco"></span>
+            <button id="comparar" class="suave" aria-pressed="false" hidden>Comparar</button>
+            <button id="desde" class="suave" title="Empezar el tramo aquí (I)">Desde aquí</button>
+            <button id="hasta" class="suave" title="Terminar el tramo aquí (O)">Hasta aquí</button>
+            <button id="comentar" class="principal" title="Comentar este momento (C)">Comentar</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Notas">
+        <div class="panel-cabeza">
+          <h2>Notas</h2>
+          <div id="filtro" class="versiones" role="group" aria-label="Qué notas ver">
+            <button data-filtro="pendientes" aria-pressed="true">Pendientes</button>
+            <button data-filtro="todas" aria-pressed="false">Todas</button>
+          </div>
+        </div>
+        <ol id="notas" class="notas"></ol>
+      </aside>
+    </main>
+
+    <dialog id="dialogo-agente">
+      <h2>Conectar a Claude</h2>
+      <p>Copia esta orden y ejecútala una sola vez en una terminal:</p>
+      <pre id="orden-agente"></pre>
+      <p>Después, pídele: «Atiende mis notas de visionEditorAI».</p>
+      <p class="tenue">Usa la sesión que ya tienes iniciada en Claude Code. visionEditorAI no ve tu cuenta.</p>
+      <form method="dialog" class="fila">
+        <button class="suave">Cerrar</button>
+        <button type="button" id="copiar-orden" class="principal">Copiar orden</button>
+      </form>
+    </dialog>
+    <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+  </body>
+</html>

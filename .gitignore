@@ -8,3 +8,6 @@ dist/
 
 # Programas de terceros descargados para probar
 /pruebas/
+
+# Ajustes de cada equipo
+/.claude/
