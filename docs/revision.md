@@ -85,7 +85,7 @@ Celeron N4500 con 8 GB de RAM y un video de prueba de 1080×1920 a 60 cuadros po
 | Tamaño del programa y del servidor MCP | 5,7 MB |
 | Abrir la ventana con el video listo | de 3 a 4 s |
 | Reproducir | 176 de 180 cuadros, con 1 a 5 perdidos |
-| Memoria con dos videos en comparación | 559 MB |
+| Memoria con dos videos en comparación | de 560 a 600 MB |
 
 La primera reproducción tarda unos 2 segundos en arrancar.
 

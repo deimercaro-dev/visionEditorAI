@@ -9,6 +9,10 @@ flowchart LR
     A["📌 Señalas"] --> B["💬 Comentas"] --> C["🤖 El agente corrige"] --> D["🔁 Comparas"]
 ```
 
+![Comparación de dos versiones con una nota resuelta](docs/imagenes/comparar.png)
+
+*Un video de prueba: a la izquierda, antes; a la derecha, la versión que añadió el agente.*
+
 | Documento | Contenido |
 |---|---|
 | [docs/revision.md](docs/revision.md) | Cómo dejar notas y conectar un agente |
