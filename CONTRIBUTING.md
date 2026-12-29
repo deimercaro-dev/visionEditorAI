@@ -52,6 +52,19 @@ Formato: `emoji tipo(parte): qué cambia`, en español y en presente.
 
 Un commit, una idea. Si el título necesita una "y", probablemente son dos.
 
+## Compilar
+
+Hace falta Node 22.13 o posterior y, para el programa, Rust con las herramientas de C++ de Microsoft. La interfaz no usa paquetes de npm.
+
+| Quiero | Orden |
+|---|---|
+| Ver la interfaz en el navegador, sin Rust | `node herramientas/demostracion.mjs video.mp4 corregido.mp4` |
+| Preparar la interfaz | `node herramientas/construir.mjs` |
+| Pasar las pruebas | `cargo test --workspace` |
+| Compilar todo | `cargo build --release --workspace` |
+
+Prepara la interfaz antes de compilar: va dentro del programa. Si tu equipo es modesto, sube la rama, abre la propuesta y GitHub lo compila por ti.
+
 ## Antes de unir a `develop`
 
 - [ ] Compila y pasan las pruebas en GitHub Actions
