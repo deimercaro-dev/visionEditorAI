@@ -6,6 +6,8 @@ import { servicio } from './servicio.js';
 import { avisar, buscar, crear, hora, intentar, limitar } from './util.js';
 
 const CADA_CUANTO_MIRAR = 1500;
+/** Así firma el programa lo que hace la persona (AUTOR en app/src/ordenes.rs). */
+const PERSONA = 'Tú';
 
 const marcas = buscar('marcas');
 const pista = buscar('pista');
@@ -45,7 +47,8 @@ async function recibir(vista: Vista | null): Promise<void> {
       reproductor.irACuadro(0);
     });
   } else if (ultima && proyecto.versiones.length > conocidas) {
-    avisar(`${ultima.autor} añadió la versión ${ultima.numero}.`, { accion: ['Ver', () => void verVersion(ultima.numero)] });
+    if (ultima.autor === PERSONA) await verVersion(ultima.numero);
+    else avisar(`${ultima.autor} añadió la versión ${ultima.numero}.`, { accion: ['Ver', () => void verVersion(ultima.numero)] });
   }
   pintar();
 }
