@@ -5,3 +5,6 @@ dist/
 *.mov
 *.wav
 .env
+
+# Programas de terceros descargados para probar
+/pruebas/
