@@ -219,8 +219,8 @@ flowchart LR
 
 **Primera versión útil: etapa 1.** No hay fechas hasta medir en la etapa 0.
 
-> [!WARNING]
-> FilmCraft se cerraba al abrir en gráficas Intel UHD con un controlador casi igual al tuyo. El [aviso](https://github.com/storytold/filmcraft/issues/512) consta como resuelto, pero hay que probarlo en tu equipo.
+> [!NOTE]
+> **Resultados de la etapa 0:** FilmCraft abre en este equipo, pero exporta mucho más lento que FFmpeg. Tauri y FFmpeg se confirman como base. Detalle en [docs/etapa-0.md](docs/etapa-0.md).
 
 ## 9. Decisiones
 
