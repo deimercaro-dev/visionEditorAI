@@ -12,6 +12,7 @@ flowchart LR
 | Documento | Contenido |
 |---|---|
 | [PLAN.md](PLAN.md) | Idea, arquitectura, etapas y decisiones |
+| [docs/etapa-0.md](docs/etapa-0.md) | Pruebas hechas y resultados |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Ramas, commits y reglas para reutilizar código |
 
 ## Licencia
